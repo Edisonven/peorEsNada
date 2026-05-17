@@ -1,0 +1,20 @@
+<ion-list lines="full">
+
+  <ion-item *ngFor="let p of posts">
+
+    <ion-label style="display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <ion-img [src]="p.imagen" style="max-width: 80px;" />
+        <h2>{{ p.titulo }}</h2>
+      </div>
+      <div>
+        <p>{{p.fecha | date: 'yyyy-MM-dd'}}</p>
+      </div>
+      <ion-button (click)="borrarPost(p.id)" fill="clear">
+        <ion-icon name="trash-outline" color="primary">
+        </ion-icon>
+      </ion-button>
+    </ion-label>
+
+  </ion-item>
+</ion-list>

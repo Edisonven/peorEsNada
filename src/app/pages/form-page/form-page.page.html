@@ -1,0 +1,53 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Publicación</ion-title>
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/post"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <ion-item lines="full">
+    <ion-label position="stacked">Título</ion-label>
+    <ion-input [(ngModel)]="tituloSrt" placeholder="Ej: Mascota perdida" required="true" minlength="5"
+      #tituloInput="ngModel"></ion-input>
+    <ion-text [hidden]="tituloInput.valid || tituloInput.pristine " color="danger">El título debe tener un mínimo de 5
+      caracteres.</ion-text>
+  </ion-item>
+
+  <div style="margin-top: 20px;display: flex; align-items: center;justify-content: center;">
+    <ion-button (click)="tomarFoto()" expand="block" fill="outline">
+      <ion-icon name="camera-outline" slot="start"></ion-icon>
+      FOTOGRAFÍA
+    </ion-button>
+
+    <div style="margin-top: 10px; display:flex; justify-content:center;">
+      <div>
+        <ion-img [src]="imagenSeleccionada ? imagenSeleccionada : '../../../assets/preview.jpg'"
+          style="max-width: 50%;" />
+        <ion-text *ngIf="!imagenSeleccionada" color="danger">Debe seleccionar una imagen.</ion-text>
+      </div>
+
+    </div>
+  </div>
+
+  <ion-item lines="full" style="margin-top: 20px;">
+    <ion-label position="stacked">Descripción</ion-label>
+    <ion-textarea [(ngModel)]="descripcionSrt" required="true" minlength="20" placeholder="Describe la publicación..."
+      autoGrow="true" #descripcionInput="ngModel">
+    </ion-textarea>
+    <ion-text [hidden]="descripcionInput.valid || descripcionInput.pristine " color="danger">La descripción debe tener
+      un mínimo de 20 caracteres.</ion-text>
+  </ion-item>
+
+  <div style="margin-top: 30px; max-width: 150px;">
+    <ion-button (click)="guardarPost()"
+      [disabled]="!tituloInput.valid || !descripcionInput.valid || !imagenSeleccionada" expand="block" color="primary">
+      GUARDAR
+    </ion-button>
+  </div>
+
+</ion-content>
